@@ -4,5 +4,5 @@ The Ottoneu Toolbox (OTB) is a Python-based GUI for [Ottoneu](https://ottoneu.fa
 
 Currently, the OTB contains the following modules:
 
-- Player Value Creation
+[[Player Value Creation]]
 - Online Draft Monitoring
