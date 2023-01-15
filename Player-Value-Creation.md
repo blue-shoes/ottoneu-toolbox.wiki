@@ -10,7 +10,7 @@ The view is split into three distinct sections from left to right: Inputs, Playe
 
 ## Inputs
 
-### Projection
+### Projections
 The most fundamental input for calculating values are the player projections themselves. [FanGraphs](https://www.fangraphs.com/) hosts several notable publicly available projection systems on their site, including Steamer, ZiPs, ATC, and THE BAT(X). For convenience, these projections can be automatically downloaded using the Toolbox, where they will be stored locally for fast retrieval. 
 
 Select a Projection by clicking the "Select..." button on the Selected Projections line. A dialog for selecting projections is presented as shown below
@@ -32,8 +32,27 @@ Uploaded projections are sanitized and checked that they have the required stat 
 Clicking "Finish" will save the projection set to the Toolbox database and load it into the Value Calculator.
 
 ### General Inputs
+The following general inputs are then requested of the user:
+- **Game Type**: Currently only the FanGraph Points and SABR Points formats are supported by the Value calculator. Future development work may be done to support 4x4 and 5x5 formats.
+- **Number of teams**: The number of teams in the league for which values are being created. While most leagues are 12 teams (the default), several custom leagues have been created in the past with more teams, necessitating this support.
+- **Hitter/Pitcher Split**: The user has the option to manually assign what percentage of league salary should be assigned to hitters and pitchers. If the checkbox is marked, the user then enters the percent to allocate to hitters (with the balance to pitchers). If the checkbox is not marked, hitter and pitcher points above replacement are pooled and values are determined based only on points above replacement.
+- **Non-productive Salaries**: This amount of league salary will be taken out of the value calculation prior to assigning values. This money represents the amount of salary allocated to players below replacement level (such as prospects) or unused at the yearly auction and carried in-season.
+- **Hitter Value Basis**: The rate stat for which values are calculated. This can be either points per game (P/G) or points per plate appearance (P/PA)
+- **Min PA to Rank**: The minimum plate appearances required from a player to calculate a value. In addition, only players at or above this threshold will be used to determine replacement levels.
+- **Pitcher Value Basis**: The rate stat for which values are calculated. This can be either points per game (P/G) or points per plate appearance (P/IP).
+- **Min SP IP to Rank**: The minimum innings pitched required from a starting pitcher to calculate a value. In addition, only players at or above this threshold will be used to determine replacement levels.
+- **Min RP IP to Rank**: The minimum innings pitched required from a reliving pitcher to calculate a value. In addition, only players at or above this threshold will be used to determine replacement levels.
 
+### Replacement Level
+The Toolbox provides three potential methods for determining replacement level.
+- **Number Rostered**: For each position, the entered number of players will be placed above replacement level. Note that the Toolbox does not assume any hierarchy of positions; the number entered here will include all players with that positional designation (e.g. a 1B/OF eligible player will count for both the 1B and OF replacement level counts).
+- **Replacement Level**: For each position, the entered number is the static replacement level in the value basis assigned in the General Inputs section.
+- **Fill Games**: Based on the number of teams in the league, the Toolbox determines how many games and/or innings are required to have all teams fill their allotment. The Toolbox then iteratively moves replacement level for all positions until all games and/or innings are filled, with players being assigned to the position they are eligible at with the lowest replacement level. In addition to this, the user may enter any additional number of players to be rostered at a given position beyond the threshold at which all league games are filled.
 
+Below the Replacement Level section, the user is given a button to calculate player values with the given inputs.
 
+## Player Table
+
+## Outputs
 
 # Uploading Values
