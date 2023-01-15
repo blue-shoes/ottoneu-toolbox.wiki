@@ -7,3 +7,5 @@ Currently, the OTB contains the following modules:
 [[Player Value Creation]]
 
 [[Online Draft Monitoring]]
+
+Latest Release Notes for the Toolbox: [[Release Notes]]
