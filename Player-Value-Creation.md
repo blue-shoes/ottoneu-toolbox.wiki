@@ -53,6 +53,24 @@ Below the Replacement Level section, the user is given a button to calculate pla
 
 ## Player Table
 
+Once projections are loaded, the middle section containing the player table is populated with the projection data. Tabs are presented for overall projections, all hitters, all pitchers, and then individual positions. Currently, these are populated according to Ottoneu assigned positions. The Overall table presents a condensed view, with only player information, rate stats, and total points displayed. All other tabs display additional statistics retrieved from the Toolbox database.
+
+Once a value calculation is performed, the values for each player are populated in the table. Values are calculated for each position a player is eligible at, with two-way players having separate values calculated for hitting and pitching. The Overall tab contains the highest value for each player, with two-way players displaying the sum of their hitting and pitching values. The Hitters and Pitchers tabs show the same highest value, with the exception of not summing two-way players' contributions. Individual position tabs show values for eligible players at that position, which may be lower than those from the Overall tab. For example, a player eligible at 1B and 2B will likely have a lower value displayed for 1B.
+
 ## Outputs
+
+Once a calculation has been performed, the Outputs section is populated with overall results from the calculation. The following information is given to the user:
+- **Calculated $/PAR**: The dollar value per point above replacement (PAR) is a key determination by the Toolbox during value calculation. This will be presented as either two values, if the user chose to manually assign a percentage of league salary to hitters and pitchers, or one value, if they did not.
+- **Total PAR**: The total number of points above replacement calculated.
+- **Hitter Data**: A table of each discrete hitting position, the number of players eligible at the position at or above replacement level, and what replacement level was for that position.
+- **Total Batters Rostered**: This is the total number of batters who were determined to be at or above replacement level
+- **Total Games Rostered**: This is the sum of the games played by the batters at or above replacement level
+- **Pitcher Data**: A table of each discrete pitching position, the number of players eligible at the position at or above replacement level, and what replacement level was for that position.
+- **Total Pitchers Rostered**: This is the total number of pitchers who were determined to be at or above replacement level
+- **Total IP Rostered**: This is the sum of the innings pitched by the batters at or above replacement level
+
+Once a calculation has completed, the Output section enables two buttons: Save Values and Export Values
+- **Save Values**: This will save the last run Value Calculation to the Toolbox database for later retrieval by the program. NOTE: Changes made in the input section after the "Calculate" button was last pressed will not be saved to the database.
+- **Export Values**: This will give the user to ability to export the calculated values to a file for use outside the program. If the user indicates that values should be written to an .xlsx (Excel) file, the file will contain a sheet for each position calculated. Otherwise, the program will write a csv file of the Overall values. The format of these files should allow for easy import into other tools, such as the [Surplus Calculator](https://www.patreon.com/vibbot).
 
 # Uploading Values
