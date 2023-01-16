@@ -1,3 +1,6 @@
+# Version 1.0.2
+Hot fix release for issue initializing database under new paradigm.
+
 # Version 1.0.1
 Service build release of Ottoneu Toolbox to correct issues in original release. Major fixes include:
 
