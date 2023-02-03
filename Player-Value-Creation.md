@@ -23,7 +23,7 @@ If projections have been saved previously to the Toolbox, they are available for
 
 The drop-down menu provides a list of possible projection types and options to download a rest-of-season (RoS) projection and/or to scale the projection to the FanGraphs Depth Charts playing time projection (Note, ZiPs is automatically scaled to Depth Charts playing time as its playing time projections are not expected to match team decisions by design). If the user has a separate projection that they wish to upload, they may instead select the "Custom" projection type, which then allows them to specify a csv file for both the hitter and pitcher projections. These projections must have an id column that links each player to either his FanGraphs or Ottoneu player id, and the type of id is indicated by the user in the drop-down menu. When the "Next" button is clicked, either the requested projection will be downloaded from FanGraphs, or the user-provided projections will be uploaded to the Toolbox. 
 
---NOTE: The Toolbox requires that user have one of the following browsers installed to download projections: Chrome, Firefox, Microsoft Edge. The Toolbox will attempt to use the system default browser to download projections. If this fails, or if for some reason the user wishes for a different browser to be used for the download attempt, the browser type may be changed in the Menu -> Preferences dialog.
+--NOTE: The Toolbox requires that user have one of the following browsers installed to download projections: Chrome, Firefox, Microsoft Edge. The Toolbox will attempt to use the system default browser to download projections. If this fails, or if for some reason the user wishes for a different browser to be used for the download attempt, the browser type may be changed in the Menu -> Preferences dialog. Because of known issues with the Toolbox, only Firefox performs this download headlessly (i.e. without opening an observable browser window). Chrome and Edge will both open automatically driven browser windows to perform the download.
 
 Uploaded projections are sanitized and checked that they have the required stat columns for the various Ottoneu formats. (For more details on upload requirements, see [[Upload Requirements]]. Once projections are successfully retrieved, the wizard displays a page for naming the projection set and giving a brief description, both of which are provided in the Projection Selection dialog.
 
@@ -74,3 +74,28 @@ Once a calculation has completed, the Output section enables two buttons: Save V
 - **Export Values**: This will give the user to ability to export the calculated values to a file for use outside the program. If the user indicates that values should be written to an .xlsx (Excel) file, the file will contain a sheet for each position calculated. Otherwise, the program will write a csv file of the Overall values. The format of these files should allow for easy import into other tools, such as the [Surplus Calculator](https://www.patreon.com/vibbot).
 
 # Uploading Values
+Users may also upload values created outside of the Toolbox for use in other modules. The Toolbox supports value uploads for all Ottoneu formats. The Toolbox supports uploads from the [FanGraphs Auction Calculator](https://www.fangraphs.com/fantasy-tools/auction-calculator) and the Ottovalues site (for [FanGraphs Points](https://ottovalues.shinyapps.io/FGPts/), [SABR Points](https://ottovalues.shinyapps.io/SABR_Points/), [5x5](https://ottovalues.shinyapps.io/5x5_roto/), and [4x4](https://ottovalues.shinyapps.io/4x4_roto/)) with specialized handling. Other value sets may also be uploaded if the meet the [[Upload Requirements]].
+
+Users may upload values by selecting the Menu -> Load Player Values option, which opens the Player Values selector. By clicking the "Import from File..." option, a value import wizard is opened. The first wizard page allows the user to select the type of value set to upload, either FanGraph Auction Calculator, Ottovalues File, or a Custom Value set.
+
+## FanGraph Auction Calculator
+FanGraph Auction Calculator values are exported from FanGraphs as two csv files, one for hitting and one for pitching. After selecting the FanGraphs Auction Calculator option in the wizard, the user is presented with a page that accepts the following inputs:
+- **Name**: a name for the value set
+- **Description**: an optional description for the value set
+- **Hitter Value File**: the csv file for hitters exported from the FanGraphs Auction Calculator 
+- **Pitcher Value File**: the csv file for pitchers exported from the FanGraphs Auction Calculator
+- **Game Type**: the Ottoneu game type for the value set
+- **Number of Teams**: The number of teams for the value set
+- **Replacement Level Value**: The dollar value assigned to replacement level when creating the value set
+- **Projections**: An optional input to assign a projection set to the uploaded values for use in other modules
+
+Clicking the "Finish" button will begin the value upload. Using the known player positions, the PTS, and the aPOS columns from the upload, the Toolbox will calculate and store player values for each position the player is eligible at, as well as overall and hitter/pitcher values.
+
+## Ottovalues ##
+The Ottovalues site exports values as a single csv file with additional information that makes it possible to calculate position-specific values as well. After selecting the Ottovalues option in the wizard the user is presented with a page that accepts the following inputs:
+- **Name**: a name for the value set
+- **Description**: an optional description for the value set
+- **Player Values File**: the csv file of values exported from the Ottovalues site
+- **Player Id Type**: This should remain as the Ottoneu default
+- **Selected Projections**: An optional input to assign a projection set to the uploaded values for use in other modules
+
