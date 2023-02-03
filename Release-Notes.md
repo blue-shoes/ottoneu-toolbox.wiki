@@ -1,3 +1,32 @@
+# Version 1.1.1-beta2
+Hotfix for browser issues automatically downloading projections with Chrome or Edge.
+
+Minor fixes to values calculation refresh
+
+Validation check of projection set ID type selection on custom upload
+
+# Version 1.1.1-beta
+Beta-hot fix for issues uploading projection csv files.
+
+# Version 1.1.0
+Feature update release.
+
+New Features
+
+- 4x4 and 5x5 Draft Results monitoring
+- 4x4 and 5x5 Value Imports and display in Value Calculator
+- Ability to upload values without a projection set
+- FanGraphs Auction Calculator value upload
+- Selected value set name displayed in Draft Results view
+- FanGraphs login data stored using keyring instead of in plain text file for security
+
+Bug Fixes
+
+- Fix issue removing or updating draft targets
+- Fix issue with Fill Games value calculation when too many relievers required to fill innings
+- Pitchers displayed in value sets according to projected role, not just eligible positions
+- Fix issue with Fill Games using all pitchers with relief eligibility to determine replacement level
+
 # Version 1.0.2
 Hot fix release for issue initializing database under new paradigm.
 
