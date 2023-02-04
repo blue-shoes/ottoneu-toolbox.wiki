@@ -98,4 +98,25 @@ The Ottovalues site exports values as a single csv file with additional informat
 - **Player Values File**: the csv file of values exported from the Ottovalues site
 - **Player Id Type**: This should remain as the Ottoneu default
 - **Selected Projections**: An optional input to assign a projection set to the uploaded values for use in other modules
+- **Game Type**: the Ottoneu game type for the value set
+- **Number of Teams**: The number of teams for the value set
+- **Replacement Level Value**: The dollar value assigned to replacement level when creating the value set
 
+Clicking the "Next" button will begin the data upload initialization. Depending on the Game Type the Toolbox will use the columns of the exported csv files to determine the dollars per figure of merit (points above replacement for points leagues and zScores for roto leagues) and the replacement level for each position. These values are then presented to the user on the final wizard page for confirmation. The user may alter these values if desired. When the user clicks "Finish", the Toolbox will calculate and store player values for each position the player is eligible at, as well as overall and hitter/pitcher values.
+
+## Custom Values ##
+After selecting the Custom values option in the wizard, the user is presented with a page that accepts the following inputs:
+- **Name**: a name for the value set
+- **Description**: an optional description for the value set
+- **Player Values File**: the csv file of values to import.
+- **Player Id Type**: The type of player id index used in the values file
+- **Selected Projections**: An optional input to assign a projection set to the uploaded values for use in other modules
+- **Game Type**: the Ottoneu game type for the value set
+- **Number of Teams**: The number of teams for the value set
+- **Hitter Value Basis**: The basis used for creating hitter values
+- **Pitcher Value Basis**: The basis used for creating pitcher values 
+- **Replacement Level Value**: The dollar value assigned to replacement level when creating the value set
+
+Clicking the "Next" button will begin the data upload initialization. If the imported value set contains the required columns to perform replacement level calculations, they will be used to determine dollar values per figure of merit and replacement levels. If the columns are not present, but a projection is attached for points value sets, the Toolbox will use the projection set in conjunction with the imported value set to determine these values. Otherwise the Toolbox will upload the values without determining replacements levels.
+
+If calculated, these values are then presented to the user on the final wizard page for confirmation. The user may alter these values if desired. When the user clicks "Finish", the Toolbox will calculate and store player values for each position the player is eligible at, as well as overall and hitter/pitcher values. If replacement levels were not calculated, individual position values are not calculated and the overall values are applied for each position.
