@@ -1,3 +1,8 @@
+# Version 1.1.2
+- Application now automatically check for new latest release and informs user.
+- Minor fix for showing latest Ottoverse salary information in Draft Tool
+- Minor fix for loading H2H SABR leagues
+
 # Version 1.1.1-beta2
 Hotfix for browser issues automatically downloading projections with Chrome or Edge.
 
