@@ -1,3 +1,46 @@
+# Version 1.2.6
+Bug Fix release for better stability.
+
+- Overhaul of inflation calculation to handle unassigned values
+- Refresh all pitcher tables in draft to handle that tables are not populated only by position eligibility
+- Progress bars no longer appear off-screen because of bad parents
+- Handle minor league player population from Ottoneu player pages correctly
+- Fix issue loading saved values in ValueCalculation window
+- Gracefully handle no internet connection at app startup
+- Fix issue creating two-way player from new projection
+
+# Version 1.2.5
+Hot fixes for:
+- Issues uploading players from Ottoneu pages
+- Timing fixes for draft monitoring
+- Column sorting methods in draft tool
+
+# Version 1.2.4
+Hot fixes for:
+
+- Position tables updating in draft
+- Salary information refreshing for players with FG Ids but no Ottoneu Ids
+- Issue loading Draft Tool with no preferences file
+- Timing issues with start/stop draft monitor
+
+# Version 1.2.3
+Hot fix for issue uploading values with no projection and no rate information.
+Hot fix for draft table refresh.
+
+# Version 1.2.2
+Hot fix for issues importing Value sets
+
+# Version 1.2.1
+Hot fix for issues running Fill Games calcs on fresh install.
+
+# Version 1.2.0
+Major release
+- Support for CouchManagers drafts
+- Implementation of advanced input options for value calculations
+- Addition of Include SV/HLD option for value calculations
+- Tooltip displays where appropriate in various UI components
+- Fix for issue importing projections for two-way players not already in database
+
 # Version 1.1.2
 - Application now automatically check for new latest release and informs user.
 - Minor fix for showing latest Ottoverse salary information in Draft Tool
